@@ -31,10 +31,6 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
-// ─────────────────────────────────────────────
-// MOBILE FRAME WRAPPER (Web only)
-// ─────────────────────────────────────────────
 class MobileFrame extends StatelessWidget {
   const MobileFrame({super.key});
 
@@ -67,7 +63,7 @@ class MobileFrame extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              // Phone border highlight
+            
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(52),
@@ -77,7 +73,7 @@ class MobileFrame extends StatelessWidget {
                   ),
                 ),
               ),
-              // Screen content
+            
               Positioned(
                 left: 12,
                 right: 12,
@@ -88,7 +84,7 @@ class MobileFrame extends StatelessWidget {
                   child: const _AppContent(),
                 ),
               ),
-              // Dynamic island
+             
               Positioned(
                 top: 34,
                 left: 0,
@@ -104,7 +100,7 @@ class MobileFrame extends StatelessWidget {
                   ),
                 ),
               ),
-              // Home indicator
+              
               Positioned(
                 bottom: 12,
                 left: 0,
@@ -120,7 +116,7 @@ class MobileFrame extends StatelessWidget {
                   ),
                 ),
               ),
-              // Left buttons
+             
               Positioned(left: -2, top: 120, child: _SideButton(height: 36)),
               Positioned(left: -2, top: 170, child: _SideButton(height: 60)),
               Positioned(left: -2, top: 244, child: _SideButton(height: 60)),
@@ -182,9 +178,7 @@ class _AppContentState extends State<_AppContent> {
   }
 }
 
-// ─────────────────────────────────────────────
-// MAIN NAVIGATION
-// ─────────────────────────────────────────────
+
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
 
@@ -201,9 +195,9 @@ class _MainNavigationState extends State<MainNavigation> {
   Widget build(BuildContext context) {
     final pages = [
       HomeScreen(onGoToCart: goToCart),
-      const SizedBox(), // Location placeholder
+      const SizedBox(), 
       const CartScreen(),
-      const SizedBox(), // Me placeholder
+      const SizedBox(), 
     ];
 
     return Scaffold(
@@ -349,9 +343,7 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// SCREEN 1 – HOME
-// ─────────────────────────────────────────────
+
 class HomeScreen extends StatelessWidget {
   final VoidCallback onGoToCart;
   const HomeScreen({super.key, required this.onGoToCart});
@@ -365,7 +357,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 20),
-            // Header
+            
             Row(
               children: [
                 Container(
@@ -397,7 +389,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 18),
-            // Search bar
+            
             Container(
               height: 48,
               decoration: BoxDecoration(
@@ -433,14 +425,14 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            // Today's Menu
+          
             const Text("Today's Menu",
                 style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFF2D2A26))),
             const SizedBox(height: 14),
-            // Banner
+            
             Container(
               height: 110,
               decoration: BoxDecoration(
@@ -488,7 +480,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
-            // Categories
+            
             Row(
               children: [
                 _CategoryCard(
@@ -508,7 +500,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            // Best Offers
+            
             Row(
               children: const [
                 Text('Best Offers',
@@ -647,9 +639,7 @@ class _OfferCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// SCREEN 2 – PRODUCT DETAIL
-// ─────────────────────────────────────────────
+
 class ProductScreen extends StatefulWidget {
   final VoidCallback onAddToCart;
   const ProductScreen({super.key, required this.onAddToCart});
@@ -683,7 +673,7 @@ class _ProductScreenState extends State<ProductScreen> {
       backgroundColor: const Color(0xFFFAF8F5),
       body: Column(
         children: [
-          // Top image area
+          
           Container(
             height: 320,
             decoration: const BoxDecoration(
@@ -695,7 +685,7 @@ class _ProductScreenState extends State<ProductScreen> {
             ),
             child: Stack(
               children: [
-                // Back button
+                
                 Positioned(
                   top: 52,
                   left: 20,
@@ -713,7 +703,7 @@ class _ProductScreenState extends State<ProductScreen> {
                     ),
                   ),
                 ),
-                // Close
+                
                 Positioned(
                   top: 52,
                   right: 20,
@@ -728,7 +718,7 @@ class _ProductScreenState extends State<ProductScreen> {
                         const Icon(Icons.close, color: Colors.white, size: 18),
                   ),
                 ),
-                // Title + tags
+               
                 Positioned(
                   top: 100,
                   left: 20,
@@ -771,7 +761,7 @@ class _ProductScreenState extends State<ProductScreen> {
                     ],
                   ),
                 ),
-                // Burger emoji
+                
                 const Positioned(
                   right: 20,
                   bottom: 10,
@@ -787,7 +777,7 @@ class _ProductScreenState extends State<ProductScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Add More Flavor
+                  
                   Row(
                     children: const [
                       Text('Add More Flavor ',
@@ -848,7 +838,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   ),
 
                   const SizedBox(height: 20),
-                  // Nutrition
+                  
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: const [
@@ -879,7 +869,6 @@ class _ProductScreenState extends State<ProductScreen> {
             ),
           ),
 
-          // Bottom bar
           Container(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 30),
             decoration: BoxDecoration(
@@ -893,7 +882,7 @@ class _ProductScreenState extends State<ProductScreen> {
             ),
             child: Row(
               children: [
-                // Qty
+                
                 Container(
                   decoration: BoxDecoration(
                     color: const Color(0xFFF5F3F0),
@@ -918,7 +907,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   ),
                 ),
                 const SizedBox(width: 14),
-                // Add to cart
+               
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
@@ -1008,9 +997,7 @@ class _NutritionItem extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// SCREEN 3 – CART
-// ─────────────────────────────────────────────
+
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -1040,7 +1027,7 @@ class _CartScreenState extends State<CartScreen> {
     return SafeArea(
       child: Column(
         children: [
-          // Header
+         
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
             child: Row(
@@ -1066,7 +1053,7 @@ class _CartScreenState extends State<CartScreen> {
           ),
           const SizedBox(height: 16),
 
-          // Progress steps
+          
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
@@ -1087,7 +1074,7 @@ class _CartScreenState extends State<CartScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Order header
+                  
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -1115,7 +1102,7 @@ class _CartScreenState extends State<CartScreen> {
                           )),
                   const SizedBox(height: 20),
 
-                  // Don't Forget
+                  
                   Row(
                     children: const [
                       Text("Don't Forget ",
@@ -1135,7 +1122,7 @@ class _CartScreenState extends State<CartScreen> {
             ),
           ),
 
-          // Next Step button
+          
           Container(
             margin: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             height: 60,
